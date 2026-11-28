@@ -6,10 +6,9 @@ company: Casa do Saber
 link: https://casadosaber.com.br
 role: Senior Full-Stack Engineer
 description: [
-    "Liderei a equipe de engenharia em uma <strong>modernização full-stack da plataforma para o principal serviço brasileiro de streaming de educação cultural</strong>.",
-    "Desenvolvi e lancei um novo aplicativo mobile em React Native do zero, o que <strong>aumentou nossa base de assinantes de 5 mil para mais de 10 mil em 9 meses</strong>.",
-    "Reconstruí o backend migrando de um codebase legado em PHP para NestJS dentro de um novo microsserviço para processamento de pagamentos, o que <strong>aumentou nossa taxa de conversão e reduziu expressivamente as falhas de pagamento</strong>.",
-    "Liderei a reconstrução da plataforma web usando Next.js com um redesign completo de UI/UX.",
-    "Construí aplicações para TVs e dispositivos de casting, entregando uma <strong>experiência de streaming unificada em mobile, web, smart TVs e Chromecast</strong>."
+    "Mentorei e liderei um time de cerca de seis engenheiros na reconstrução da plataforma, trocando um template genérico em PHP, cheio de código morto, por um codebase em TypeScript e um backend em NestJS para os apps mobile, web e de TV.",
+    "Construí o app mobile em React Native sozinho, em cerca de um mês.",
+    "Reconstruí a entrega de vídeo, de arquivos MP4 servidos direto do S3 para streaming de verdade, com serviços que fatiam os uploads em blocos, geram miniaturas de preview do player e criam transcrições para as legendas.",
+    "Construí serviços de pagamento separados para cada provedor, e apps de TV para Samsung, LG, Chromecast e Fire TV."
 ]
 ---

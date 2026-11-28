@@ -7,9 +7,10 @@ company: Levers (YC S22)
 link: https://uselevers.com
 role: AI Product Engineer
 description: [
-    "Build the product surface for <strong>inbound and outbound AI voice agents</strong>: configurable templates, knowledge-base and post-call-analysis prompts, and live monitoring of in-flight calls streamed in real time (SSE to TanStack Query) with guards against race conditions and cross-tenant leakage.",
-    "Designed <strong>call intelligence that tells customers when to call</strong>: outcome heatmaps ranked with empirical-Bayes smoothing, plus LLM-extracted lead and interest signals from every call.",
-    "Built a <strong>telephony QA harness</strong> that places real test calls, scores them against expected results, and gates releases.",
-    "Set up the <strong>TypeScript monorepo and shared design system</strong> (English/Arabic, RTL)."
+    "Build the configuration customers use to set up inbound and outbound voice agents for sales and accounts receivable, including templates, instructions, retry rules per call outcome, and prompts for the knowledge base and post-call analysis.",
+    "Built live streaming of in-flight calls, using Server-Sent Events and TanStack Query, with checks against race conditions and cross-tenant data leakage.",
+    "Build call intelligence that tells teams who to call back and when, with outcome heatmaps ranked by empirical-Bayes smoothing, lead and interest signals extracted by an LLM, and cached PostgreSQL aggregations.",
+    "Built a Telephony QA call harness that places real test calls to allowlisted staging numbers across three phone providers and checks each call in code for end reason, extracted fields, per-turn latency, a recording when required, and that nothing billed or fired a webhook. The harness does not gate releases.",
+    "Led the shared design-system rollout, with English/Arabic and right-to-left support."
 ]
 ---

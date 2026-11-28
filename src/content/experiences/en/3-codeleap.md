@@ -8,6 +8,6 @@ role: Senior Full-Stack Engineer
 description: [
     "Developed a SaaS platform for automated video generation using Remotion for the automotive industry.",
     "Built React Native mobile apps for small businesses, and actively worked on new features, bug fixes, and improvements across other projects.",
-    "Implemented a CircleCI CI/CD pipeline to automatically build, test, and release our React Native app, <strong>significantly improving team delivery speed</strong>."
+    "Implemented a CircleCI CI/CD pipeline that builds, tests and releases the React Native app automatically."
 ]
 ---

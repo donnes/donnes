@@ -71,7 +71,7 @@ export const STRINGS: Record<BeachLang, BeachStrings> = {
     about: {
       label: "About",
       aria: "About — the postcard under the beach umbrella",
-      since: "shipping since",
+      since: "engineer since",
       roles: "roles so far",
       tools: "tools in the stack",
       currently: "currently",
@@ -95,7 +95,7 @@ export const STRINGS: Record<BeachLang, BeachStrings> = {
       email: "Email",
       copyAria: "Copy email address",
       stamp: "HELLO",
-      postmark: (role, year) => `${role} · shipping since ${year} ·`,
+      postmark: (role, year) => `${role} · engineer since ${year} ·`,
       sign: "— Donald",
     },
     ball: "Beach ball — give it a poke",
