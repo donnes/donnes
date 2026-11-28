@@ -17,9 +17,9 @@ export const translations = {
       "What satisfies me most is building amazing products that make people and businesses prosper.",
     "home.experience.title": "Work Experience",
     "about.summary":
-      "I build AI agents that run in production. At Levers (YC S22), I'm building inbound and outbound voice agents for accounts receivable and sales, in English and Arabic. Before AI, I spent 15 years shipping web and mobile across fintech, e-commerce and SaaS.",
+      "I'm a product engineer at Levers (YC S22), where I build voice agents that make real phone calls for businesses, in English and Arabic. I'm also responsible for turning the data from those calls into call intelligence, so teams can see who to call back and when. I've been a software engineer for 15+ years.",
     "about.architecture":
-      "Focused on system architecture: distributed systems, real-time pipelines, and scaling agent workloads reliably.",
+      "I work on system architecture, distributed systems, real-time pipelines, and scaling agent workloads.",
 
     // Colophon
     "colophon.tecnology.title": "Tech Stack",
@@ -45,9 +45,9 @@ export const translations = {
       "O que mais me satisfaz é construir produtos incríveis que fazem pessoas e negócios prosperarem.",
     "home.experience.title": "Experiência",
     "about.summary":
-      "Construo agentes de IA que rodam em produção. Na Levers (YC S22), estou construindo agentes de voz inbound e outbound para contas a receber e vendas, em inglês e árabe. Antes da IA, passei 15 anos entregando produtos web e mobile em fintech, e-commerce e SaaS.",
+      "Sou product engineer na Levers (YC S22), onde construo agentes de voz que fazem ligações reais para empresas, em inglês e árabe. Também sou responsável por transformar os dados dessas ligações em inteligência de chamadas, para que os times vejam para quem ligar de volta e quando. Sou engenheiro de software há mais de 15 anos.",
     "about.architecture":
-      "Foco em arquitetura de sistemas: sistemas distribuídos, pipelines em tempo real e escalar cargas de trabalho de agentes com confiabilidade.",
+      "Trabalho com arquitetura de sistemas, sistemas distribuídos, pipelines em tempo real e com a escala das cargas de trabalho dos agentes.",
 
     // Colophon
     "colophon.tecnology.title": "Tecnologia",
