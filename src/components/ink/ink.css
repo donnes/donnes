@@ -1,0 +1,537 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #efede6;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+.site {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #efede6;
+  color: #151515;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site canvas.scene,
+.site canvas.shots {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.site canvas.shots {
+  pointer-events: none;
+}
+
+.ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: max(clamp(20px, 3vw, 40px), env(safe-area-inset-top))
+    clamp(20px, 3vw, 40px)
+    max(clamp(20px, 3vw, 40px), env(safe-area-inset-bottom));
+  pointer-events: none;
+  overflow-y: auto;
+}
+
+.top,
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.top {
+  align-items: flex-start;
+}
+
+.bottom {
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.top > *,
+.bottom > * {
+  pointer-events: auto;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.links .lbl {
+  display: inline-block;
+  min-width: 68px;
+  opacity: 0.6;
+}
+
+.links a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.loc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.loc .clock {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.sound {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #151515;
+  border-radius: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  transition: transform 120ms ease-out;
+}
+
+.sound:active {
+  transform: scale(0.94);
+}
+
+.sound[aria-pressed="true"] {
+  background: #151515;
+  color: #efede6;
+}
+
+.sound svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lists {
+  display: grid;
+  gap: 30px;
+  min-width: 0;
+}
+
+.lists h2 {
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0 0 8px;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.lists ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.item:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.item:focus-visible {
+  outline: 1px solid #151515;
+  outline-offset: 4px;
+}
+
+.item .tile {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  filter: grayscale(1) contrast(1.3);
+}
+
+.item .tile:not([src]) {
+  visibility: hidden;
+}
+
+.item[data-current] {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 5px 0;
+}
+
+.item[data-current] .tile {
+  width: 28px;
+  height: 28px;
+}
+
+.item .role,
+.item .desc {
+  opacity: 0.65;
+  font-weight: 400;
+}
+
+.item[data-active] .name-t {
+  background: #151515;
+  color: #efede6;
+}
+
+.lists[data-has-active] .item:not([data-active]) {
+  opacity: 0.35;
+}
+
+.others-toggle {
+  margin-top: 4px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.others-toggle:hover {
+  opacity: 0.9;
+}
+
+.card {
+  position: relative;
+  width: min(340px, 100%);
+  flex: none;
+  font-size: 12px;
+  line-height: 1.55;
+  background: #efede6;
+  padding: 14px 16px;
+  border: 1px solid #151515;
+}
+
+.card:empty {
+  visibility: hidden;
+}
+
+.card .k {
+  padding-right: 36px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card .m {
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+.card p {
+  margin: 10px 0 0;
+  opacity: 0.85;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card[data-anim] > * {
+  animation: cardIn 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #151515;
+  background: #efede6;
+  color: #151515;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.card .expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover {
+    background: #151515;
+    color: #efede6;
+  }
+}
+
+/* Expanded card: a lightweight SVG dither veil over the page, and the card grown into a centered sheet. */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h3v3h3v3H0z' fill='%23efede6'/%3E%3C/svg%3E");
+  background-size: 6px 6px;
+  will-change: opacity;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 6;
+  width: min(600px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100% - 64px);
+  padding: 1px;
+  display: flex;
+  flex-direction: column;
+}
+
+.veil[hidden],
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-bg {
+  position: absolute;
+  inset: 0;
+  background: #efede6;
+  border: 1px solid #151515;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.sheet-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 26px 16px 28px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease-out;
+}
+
+.sheet[data-scrolled] .sheet-top {
+  border-bottom-color: rgba(21, 21, 21, 0.16);
+}
+
+.sheet-body {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 28px 28px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.sheet .close {
+  flex: none;
+}
+
+.sheet-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+
+.sheet-head img {
+  width: 44px;
+  height: 44px;
+  filter: grayscale(1) contrast(1.3);
+  flex: none;
+}
+
+.sheet-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sheet-head .m {
+  opacity: 0.65;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.sheet-body .lead {
+  margin: 0;
+  font-size: 14px;
+}
+
+.sheet-body hr {
+  margin: 18px 0 0;
+  border: 0;
+  border-top: 1px solid #151515;
+}
+
+.sheet-body ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.sheet-body li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+}
+
+.sheet-body li::before {
+  content: "—";
+  opacity: 0.5;
+}
+
+.sheet-body a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.sheet-body .site-link {
+  display: inline-block;
+  margin-top: 22px;
+}
+
+/* Paper-and-ink custom scrollbar: ::-webkit-scrollbar for Chromium/Safari; thin ink for Firefox. */
+.sheet-body::-webkit-scrollbar,
+.ui::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.sheet-body::-webkit-scrollbar-track,
+.ui::-webkit-scrollbar-track {
+  background: #efede6;
+  border-left: 1px solid rgba(21, 21, 21, 0.14);
+}
+
+.sheet-body::-webkit-scrollbar-thumb,
+.ui::-webkit-scrollbar-thumb {
+  background: #151515;
+  border: 2px solid #efede6;
+  border-radius: 0;
+}
+
+.sheet-body::-webkit-scrollbar-thumb:hover,
+.ui::-webkit-scrollbar-thumb:hover {
+  background: #000;
+  border-width: 1px;
+}
+
+.sheet-body::-webkit-scrollbar-button,
+.ui::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports (-moz-appearance: none) {
+  .sheet-body,
+  .ui {
+    scrollbar-width: thin;
+    scrollbar-color: #151515 #efede6;
+  }
+}
+
+@media (max-width: 760px) {
+  .bottom {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .card:empty {
+    display: none;
+  }
+  .work .item .role,
+  .others .item .role,
+  .oss .item .desc,
+  .loc .place {
+    display: none;
+  }
+  .sheet-top {
+    padding: 20px 20px 14px 22px;
+  }
+  .sheet-body {
+    padding: 4px 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-anim] > * {
+    animation: none;
+  }
+}

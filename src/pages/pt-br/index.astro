@@ -1,12 +1,17 @@
 ---
-import BeachHome from "../../components/beach/beach-home.astro";
-import BeachLayout from "../../components/beach/beach-layout.astro";
-import { STRINGS } from "../../components/beach/strings";
+import InkHome from "../../components/ink/ink-home.astro";
+import InkLayout from "../../components/ink/ink-layout.astro";
+import { INK_STRINGS } from "../../lib/ink/data";
 
 const lang = "pt-br";
-const S = STRINGS[lang];
+const S = INK_STRINGS[lang];
 ---
 
-<BeachLayout lang={lang} title={S.title} description={S.description}>
-  <BeachHome lang={lang} />
-</BeachLayout>
+<InkLayout
+  lang={lang}
+  htmlLang={S.htmlLang}
+  title={S.title}
+  description={S.description}
+>
+  <InkHome lang={lang} />
+</InkLayout>
